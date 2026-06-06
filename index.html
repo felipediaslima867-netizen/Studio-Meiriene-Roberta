@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Studio Meiriene Roberta — Epilação, clareamento e bem-estar em Rodeiro, MG.">
+<title>Studio Meiriene Roberta | Rodeiro - MG</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --nude: #F5EDE4; --nude-deep: #EDD9C8; --blush: #E8C4B0;
+  --rose: #C9856A; --rose-deep: #A65F47; --terra: #8B4A35;
+  --gold: #C8A882; --gold-light: #E8D5BC; --cream: #FBF6F0;
+  --brown-50: #F8F2EC; --brown-200: #E2C9B4; --brown-700: #6B3F28;
+  --brown-900: #1E0E06; --text: #3D2314; --text-mid: #7A5040; --text-light: #A87860;
+  --serif: 'Cormorant Garamond', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{font-family:var(--sans);background:var(--cream);color:var(--text);line-height:1.65;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font-family:var(--sans);border:none;background:none}
+ul{list-style:none}
+img{display:block;max-width:100%}
+::-webkit-scrollbar{width:3px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--rose);border-radius:2px}
+
+/* PROGRESS */
+#pgbar{position:fixed;top:0;left:0;height:1.5px;width:0%;background:linear-gradient(90deg,var(--rose),var(--gold));z-index:9999;transition:width .08s linear}
+
+/* NAV */
+nav{position:fixed;top:0;inset-inline:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;height:72px;transition:all .4s cubic-bezier(.25,.8,.25,1)}
+nav.scrolled{background:rgba(251,246,240,.95);backdrop-filter:blur(24px) saturate(1.6);box-shadow:0 1px 0 rgba(138,74,53,.1);height:62px}
+.nav-logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:1.15rem;font-weight:500;color:var(--brown-700);letter-spacing:.02em}
+.nav-logo-dot{width:6px;height:6px;background:var(--rose);border-radius:50%}
+.nav-links{display:flex;align-items:center;gap:36px}
+.nav-links a{font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;color:var(--text-mid);transition:color .2s;font-weight:500;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;right:0;height:1px;background:var(--rose);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.nav-links a:hover{color:var(--rose)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{padding:11px 26px;background:var(--brown-900);color:white;font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;border-radius:2px;transition:background .2s,transform .2s}
+.nav-cta:hover{background:var(--rose);transform:translateY(-1px)}
+.hamburger{display:none;flex-direction:column;gap:5px;padding:8px}
+.hamburger span{display:block;width:22px;height:1.5px;background:var(--brown-700);border-radius:1px;transition:all .3s}
+.mob-nav{display:none;position:fixed;inset:0;z-index:190;background:rgba(251,246,240,.98);backdrop-filter:blur(24px);flex-direction:column;align-items:center;justify-content:center;gap:32px}
+.mob-nav.open{display:flex}
+.mob-nav a{font-family:var(--serif);font-size:2.4rem;color:var(--brown-700);font-weight:300;letter-spacing:.04em}
+.mob-nav a:hover{color:var(--rose)}
+.mob-close{position:absolute;top:22px;right:6vw;font-size:1.5rem;color:var(--text-light);background:none;border:none;cursor:pointer}
+
+/* SHARED */
+.container{max-width:1160px;margin:0 auto;padding:0 6vw}
+.label-tag{display:inline-flex;align-items:center;gap:12px;font-size:.65rem;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);font-weight:500}
+.label-tag::before{content:'';display:block;width:32px;height:1px;background:var(--rose)}
+.display-title{font-family:var(--serif);font-size:clamp(2.4rem,5vw,4.6rem);font-weight:300;line-height:1.06;color:var(--brown-700);letter-spacing:-.01em}
+.display-title em{font-style:italic;color:var(--rose)}
+.display-title strong{font-weight:600}
+.body-text{font-size:.93rem;color:var(--text-mid);line-height:1.88}
+
+/* HERO */
+#hero{min-height:100svh;display:grid;place-items:center;position:relative;overflow:hidden;padding-top:72px;background:var(--cream)}
+.hero-bg{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.hero-bg-blob{position:absolute;border-radius:50%;filter:blur(80px)}
+.blob-1{width:600px;height:600px;background:radial-gradient(circle,rgba(240,212,192,.7) 0%,transparent 70%);top:-100px;left:-150px;animation:blobFloat 12s ease-in-out infinite}
+.blob-2{width:500px;height:500px;background:radial-gradient(circle,rgba(232,192,168,.6) 0%,transparent 70%);bottom:-80px;right:-120px;animation:blobFloat 16s ease-in-out infinite reverse}
+.blob-3{width:380px;height:380px;background:radial-gradient(circle,rgba(245,232,216,.8) 0%,transparent 70%);top:30%;left:30%;animation:blobFloat 10s ease-in-out infinite 2s}
+@keyframes blobFloat{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-20px) scale(1.05)}}
+.hero-grid{position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(201,133,106,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(201,133,106,.05) 1px,transparent 1px);background-size:80px 80px}
+.hero-ring{position:absolute;width:min(72vw,700px);aspect-ratio:1;border-radius:50%;border:1px solid rgba(201,133,106,.1);pointer-events:none;animation:slowSpin 70s linear infinite}
+.hero-ring-2{position:absolute;width:min(54vw,520px);aspect-ratio:1;border-radius:50%;border:1px dashed rgba(201,133,106,.07);pointer-events:none;animation:slowSpin 45s linear infinite reverse}
+.hero-ring::before{content:'✦';position:absolute;top:-8px;left:50%;transform:translateX(-50%);font-size:.65rem;color:var(--rose);opacity:.5}
+.hero-ring::after{content:'✦';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);font-size:.65rem;color:var(--rose);opacity:.3}
+@keyframes slowSpin{to{transform:rotate(360deg)}}
+.hero-center{position:relative;z-index:2;text-align:center;display:flex;flex-direction:column;align-items:center;padding:60px 20px;max-width:820px}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:14px;font-size:.65rem;letter-spacing:.32em;text-transform:uppercase;color:var(--rose);font-weight:500;margin-bottom:30px;opacity:0;animation:fadeUp .8s ease .1s forwards}
+.eyebrow-line{display:block;width:36px;height:1px;background:var(--rose)}
+.hero-title{font-family:var(--serif);font-size:clamp(3.8rem,9.5vw,9rem);font-weight:300;line-height:.96;color:var(--brown-700);letter-spacing:-.025em;margin-bottom:32px;opacity:0;animation:fadeUp .9s ease .2s forwards}
+.hero-title .t-italic{display:block;font-style:italic;color:var(--rose);font-weight:300}
+.hero-title .t-bold{display:block;font-weight:600}
+.hero-divider{display:flex;align-items:center;gap:18px;margin-bottom:32px;opacity:0;animation:fadeUp .8s ease .3s forwards}
+.hero-divider-line{flex:1;max-width:80px;height:1px;background:var(--blush)}
+.hero-divider-sym{font-size:.7rem;color:var(--rose)}
+.hero-desc{font-size:clamp(.9rem,1.4vw,1.05rem);color:var(--text-mid);line-height:1.85;max-width:480px;margin-bottom:44px;opacity:0;animation:fadeUp .8s ease .4s forwards}
+.hero-btns{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:60px;opacity:0;animation:fadeUp .8s ease .5s forwards}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;padding:16px 36px;background:var(--brown-900);color:white;font-size:.75rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;border-radius:1px;transition:background .25s,transform .2s}
+.btn-primary:hover{background:var(--rose);transform:translateY(-2px)}
+.btn-secondary{display:inline-flex;align-items:center;gap:10px;padding:16px 32px;border:1px solid rgba(138,74,53,.22);color:var(--brown-700);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;border-radius:1px;transition:border-color .2s,background .2s,color .2s}
+.btn-secondary:hover{border-color:var(--rose);background:rgba(201,133,106,.06);color:var(--rose)}
+.hero-pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;opacity:0;animation:fadeUp .8s ease .65s forwards}
+.hero-pill{font-size:.71rem;padding:8px 20px;background:rgba(255,255,255,.75);color:var(--text-mid);border:1px solid rgba(200,168,130,.18);border-radius:40px;backdrop-filter:blur(8px);letter-spacing:.04em;transition:border-color .2s,color .2s,background .2s}
+.hero-pill:hover{border-color:var(--rose);color:var(--rose);background:rgba(201,133,106,.05)}
+.hero-stat{position:absolute;z-index:3;background:white;border:1px solid rgba(200,168,130,.14);border-radius:14px;padding:18px 22px;box-shadow:0 12px 40px rgba(45,26,16,.09);opacity:0;animation:fadeUp .9s ease forwards}
+.hero-stat-l{left:5%;top:48%;transform:translateY(-50%);animation-delay:.75s}
+.hero-stat-r{right:5%;top:44%;transform:translateY(-50%);animation-delay:.9s}
+.stat-val{font-family:var(--serif);font-size:1.9rem;font-weight:500;color:var(--brown-700);line-height:1}
+.stat-lbl{font-size:.67rem;color:var(--text-light);letter-spacing:.1em;text-transform:uppercase;margin-top:5px}
+.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--text-light);z-index:3;opacity:0;animation:fadeUp .8s ease 1.2s forwards}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,var(--rose),transparent);animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+/* MARQUEE */
+.marquee-band{background:var(--brown-900);overflow:hidden;padding:13px 0}
+.marquee-track{display:flex;width:max-content;animation:marquee 30s linear infinite}
+.marquee-item{padding:0 40px;font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.35);display:flex;align-items:center;gap:16px}
+.marquee-item::after{content:'·';color:var(--rose);opacity:.5}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+/* SOBRE */
+#sobre{padding:130px 0;background:var(--cream)}
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:100px;align-items:center}
+.sobre-imgs{position:relative}
+.sobre-img-main{overflow:hidden;aspect-ratio:3/4;box-shadow:36px 36px 0 rgba(201,133,106,.07)}
+.sobre-img-main img{width:100%;height:100%;object-fit:cover}
+.sobre-img-sm{position:absolute;bottom:-28px;right:-28px;width:55%;overflow:hidden;aspect-ratio:4/3;box-shadow:0 20px 60px rgba(45,26,16,.14);border:4px solid var(--cream)}
+.sobre-img-sm img{width:100%;height:100%;object-fit:cover}
+.sobre-num{position:absolute;top:-20px;left:-16px;font-family:var(--serif);font-size:8rem;font-weight:600;color:rgba(201,133,106,.07);line-height:1;pointer-events:none;letter-spacing:-.04em}
+.sobre-text p{font-size:.93rem;color:var(--text-mid);line-height:1.88;margin-bottom:16px}
+blockquote.sobre-quote{border-left:2px solid var(--rose);padding:10px 0 10px 22px;font-family:var(--serif);font-size:1.25rem;font-style:italic;color:var(--brown-700);margin:28px 0;line-height:1.55;font-weight:300}
+.sobre-pills{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.sobre-pill{font-size:.72rem;padding:8px 18px;border:1px solid rgba(200,168,130,.28);color:var(--text-mid);border-radius:2px;letter-spacing:.06em;transition:border-color .2s,color .2s}
+.sobre-pill:hover{border-color:var(--rose);color:var(--rose)}
+
+/* SERVIÇOS */
+#servicos{padding:120px 0;background:var(--brown-900)}
+.serv-header{text-align:center;margin-bottom:72px}
+.serv-header .label-tag{color:rgba(200,168,130,.8);justify-content:center}
+.serv-header .label-tag::before{background:rgba(200,168,130,.6)}
+.serv-header .display-title{color:var(--gold-light);margin-top:18px}
+.serv-header .display-title em{color:var(--gold)}
+.serv-header p{color:rgba(255,255,255,.4);margin-top:16px;max-width:440px;margin-inline:auto;font-size:.9rem}
+.serv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
+.serv-card{padding:52px 38px;border:1px solid rgba(255,255,255,.05);position:relative;overflow:hidden;transition:background .4s;cursor:default}
+.serv-card::before{content:'';position:absolute;inset:0;background:linear-gradient(160deg,rgba(201,133,106,.07) 0%,transparent 60%);opacity:0;transition:opacity .4s}
+.serv-card:hover{background:rgba(255,255,255,.03)}
+.serv-card:hover::before{opacity:1}
+.serv-num{font-family:var(--serif);font-size:5rem;font-weight:600;color:rgba(255,255,255,.04);line-height:1;margin-bottom:28px;transition:color .4s}
+.serv-card:hover .serv-num{color:rgba(201,133,106,.11)}
+.serv-icon{font-size:1.8rem;margin-bottom:22px;display:block}
+.serv-name{font-family:var(--serif);font-size:1.55rem;font-weight:400;color:white;margin-bottom:16px;line-height:1.2;letter-spacing:.01em}
+.serv-desc{font-size:.86rem;color:rgba(255,255,255,.38);line-height:1.85;margin-bottom:28px}
+.serv-tag{font-size:.63rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rose);padding:7px 16px;border:1px solid rgba(201,133,106,.22);display:inline-block}
+
+/* AGENDAMENTO */
+#agendamento{padding:130px 0;background:var(--nude);position:relative;overflow:hidden}
+.agen-deco{position:absolute;pointer-events:none;border-radius:50%}
+.agen-deco-1{top:-160px;right:-160px;width:500px;height:500px;border:1px solid rgba(201,133,106,.09)}
+.agen-deco-2{bottom:-120px;left:-120px;width:380px;height:380px;border:1px solid rgba(201,133,106,.07)}
+.agen-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:90px;align-items:start}
+.agen-left .body-text{margin-top:18px;max-width:440px}
+.agen-perks{margin-top:44px;display:flex;flex-direction:column;gap:26px}
+.agen-perk{display:flex;align-items:flex-start;gap:18px}
+.agen-perk-icon{width:44px;height:44px;flex-shrink:0;border:1px solid rgba(201,133,106,.22);display:flex;align-items:center;justify-content:center;font-size:1.1rem;border-radius:2px;background:rgba(255,255,255,.5)}
+.agen-perk-title{font-size:.85rem;font-weight:500;color:var(--brown-700);margin-bottom:4px}
+.agen-perk-desc{font-size:.8rem;color:var(--text-light);line-height:1.65}
+.form-box{background:white;border:1px solid rgba(200,168,130,.18);padding:48px 42px;box-shadow:0 30px 80px rgba(45,26,16,.09)}
+.form-box-title{font-family:var(--serif);font-size:1.9rem;font-weight:400;color:var(--brown-700);margin-bottom:32px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+.form-group{display:flex;flex-direction:column;gap:7px}
+.form-group.full{grid-column:span 2}
+.form-group label{font-size:.65rem;font-weight:500;letter-spacing:.15em;text-transform:uppercase;color:var(--text-light)}
+.form-group input,.form-group textarea{background:var(--brown-50);border:1px solid rgba(200,168,130,.22);color:var(--text);padding:14px 16px;border-radius:1px;font-size:.88rem;font-family:var(--sans);outline:none;transition:border-color .3s,box-shadow .3s}
+.form-group input:focus,.form-group textarea:focus{border-color:var(--rose);box-shadow:0 0 0 3px rgba(201,133,106,.08)}
+.form-group input.err{border-color:#c0392b}
+.form-group .err-msg{font-size:.7rem;color:#c0392b}
+.form-group textarea{resize:none;min-height:100px}
+.btn-form{width:100%;margin-top:10px;padding:17px;background:var(--brown-900);color:white;font-size:.76rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;border:none;border-radius:1px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:background .25s,transform .2s}
+.btn-form:hover{background:var(--rose);transform:translateY(-1px)}
+.btn-form:disabled{opacity:.55;cursor:default;transform:none}
+.form-note{font-size:.7rem;color:var(--text-light);text-align:center;margin-top:14px}
+.form-err-banner{display:none;background:rgba(192,57,43,.05);border:1px solid rgba(192,57,43,.18);padding:14px 16px;margin-bottom:16px;font-size:.82rem;color:#a93226;line-height:1.6}
+.form-err-banner.show{display:block}
+.form-success{display:none;flex-direction:column;align-items:center;text-align:center;padding:50px 0;gap:18px}
+.form-success.show{display:flex}
+.succ-icon{font-size:3rem}
+.form-success h4{font-family:var(--serif);font-size:1.7rem;font-weight:400;color:var(--brown-700)}
+.form-success p{font-size:.88rem;color:var(--text-mid);max-width:280px;line-height:1.65}
+
+/* LOCALIZAÇÃO */
+#localizacao{padding:130px 0;background:var(--cream)}
+.loc-header{text-align:center;margin-bottom:64px}
+.loc-header .label-tag{justify-content:center;margin-bottom:18px}
+.loc-header .label-tag::before{display:none}
+.loc-grid{display:grid;grid-template-columns:1fr 1.65fr;gap:40px;align-items:start}
+.loc-card{background:white;border:1px solid rgba(200,168,130,.18);padding:44px}
+.loc-card-title{font-family:var(--serif);font-size:1.55rem;font-weight:400;color:var(--brown-700);margin-bottom:36px}
+.loc-item{display:flex;align-items:flex-start;gap:16px;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid rgba(200,168,130,.1)}
+.loc-item:last-child{border-bottom:none;padding-bottom:0;margin-bottom:0}
+.loc-icon{width:40px;height:40px;flex-shrink:0;border:1px solid rgba(201,133,106,.18);display:flex;align-items:center;justify-content:center;font-size:.95rem;border-radius:2px}
+.loc-label{font-size:.63rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--text-light);margin-bottom:5px}
+.loc-val{font-size:.88rem;color:var(--text);line-height:1.6}
+.loc-val a{color:var(--rose);transition:opacity .2s}
+.loc-val a:hover{opacity:.75}
+.map-wrap{overflow:hidden;box-shadow:0 20px 60px rgba(45,26,16,.1);border:1px solid rgba(200,168,130,.18);height:480px}
+.map-wrap iframe{width:100%;height:100%;border:none;display:block}
+
+/* FOOTER */
+footer{background:var(--brown-900);padding:70px 0 30px}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;margin-bottom:52px}
+.footer-brand p{font-size:.82rem;color:rgba(255,255,255,.33);line-height:1.8;max-width:270px;margin-top:16px}
+.footer-logo{font-family:var(--serif);font-size:1.15rem;color:var(--gold-light);font-weight:400}
+.footer-col h4{font-size:.62rem;letter-spacing:.26em;text-transform:uppercase;color:var(--rose);margin-bottom:20px}
+.footer-col ul{display:flex;flex-direction:column;gap:12px}
+.footer-col ul li a{font-size:.82rem;color:rgba(255,255,255,.33);transition:color .2s}
+.footer-col ul li a:hover{color:var(--gold-light)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;padding-top:24px;border-top:1px solid rgba(255,255,255,.06);font-size:.73rem;color:rgba(255,255,255,.2)}
+
+/* FLOAT BUTTONS */
+.float-cluster{position:fixed;bottom:30px;right:30px;z-index:300;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.float-row{display:flex;align-items:center;gap:10px}
+.float-tip{background:var(--brown-900);color:rgba(255,255,255,.85);font-size:.73rem;padding:6px 12px;border-radius:3px;white-space:nowrap;opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.float-row:hover .float-tip{opacity:1;transform:translateX(0)}
+.float-btn{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,.2);transition:transform .2s;position:relative}
+.float-btn:hover{transform:scale(1.1)}
+.float-btn-wa{background:#25D366}
+.float-btn-ig{background:linear-gradient(135deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888)}
+.float-btn svg{width:22px;height:22px;fill:white}
+.pulse-ring{position:absolute;inset:0;border-radius:50%;background:rgba(37,211,102,.3);animation:pulse 2.4s ease-out infinite}
+.float-btn-ig .pulse-ring{background:rgba(188,24,136,.24)}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(2.3);opacity:0}}
+
+/* BACK TO TOP */
+#btt{position:fixed;bottom:100px;right:32px;z-index:250;width:38px;height:38px;border-radius:2px;background:white;border:1px solid rgba(200,168,130,.28);display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,transform .2s,box-shadow .2s;box-shadow:0 2px 12px rgba(45,26,16,.07)}
+#btt.show{opacity:1;pointer-events:all}
+#btt:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(45,26,16,.12)}
+#btt svg{width:14px;height:14px;stroke:var(--rose);fill:none;stroke-width:2.5}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .85s cubic-bezier(.25,.8,.25,1),transform .85s cubic-bezier(.25,.8,.25,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:.1s}
+.reveal-d2{transition-delay:.2s}
+.reveal-d3{transition-delay:.3s}
+.reveal-d4{transition-delay:.4s}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .hero-stat-l,.hero-stat-r{display:none}
+  .sobre-grid{grid-template-columns:1fr;gap:60px}
+  .sobre-imgs{display:none}
+  .serv-grid{grid-template-columns:1fr;gap:2px}
+  .agen-grid{grid-template-columns:1fr;gap:60px}
+  .loc-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}
+  .hamburger{display:flex}
+  .hero-title{font-size:clamp(3.2rem,13vw,5rem)}
+  .form-row{grid-template-columns:1fr}
+  .form-group.full{grid-column:span 1}
+  .footer-grid{grid-template-columns:1fr}
+  .footer-bottom{flex-direction:column;gap:10px;text-align:center}
+  .serv-card{padding:40px 28px}
+  .form-box{padding:36px 28px}
+}
+</style>
+</head>
+<body>
+
+<div id="pgbar"></div>
+
+<nav id="navbar">
+  <a href="#inicio" class="nav-logo">
+    <span class="nav-logo-dot"></span>
+    Studio Meiriene Roberta
+  </a>
+  <ul class="nav-links">
+    <li><a href="#inicio">Início</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#servicos">Serviços</a></li>
+    <li><a href="#localizacao">Localização</a></li>
+  </ul>
+  <a href="#agendamento" class="nav-cta">Agendar Horário</a>
+  <button class="hamburger" id="ham-btn" aria-label="Abrir menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mob-nav" id="mob-nav">
+  <button class="mob-close" id="mob-close">✕</button>
+  <a href="#inicio"      onclick="closeMob()">Início</a>
+  <a href="#sobre"       onclick="closeMob()">Sobre</a>
+  <a href="#servicos"    onclick="closeMob()">Serviços</a>
+  <a href="#localizacao" onclick="closeMob()">Localização</a>
+  <a href="#agendamento" onclick="closeMob()">Agendar</a>
+</div>
+
+<!-- HERO -->
+<section id="inicio">
+  <div id="hero">
+    <div class="hero-bg">
+      <div class="hero-bg-blob blob-1"></div>
+      <div class="hero-bg-blob blob-2"></div>
+      <div class="hero-bg-blob blob-3"></div>
+    </div>
+    <div class="hero-grid"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-ring-2"></div>
+
+    <div class="hero-stat hero-stat-l">
+      <div class="stat-val">100%</div>
+      <div class="stat-lbl">Satisfação garantida</div>
+    </div>
+    <div class="hero-stat hero-stat-r">
+      <div class="stat-val">Rodeiro</div>
+      <div class="stat-lbl">Minas Gerais · MG</div>
+    </div>
+
+    <div class="hero-center">
+      <div class="hero-eyebrow">
+        <span class="eyebrow-line"></span>
+        Epilação · Clareamento · Bem-estar
+        <span class="eyebrow-line"></span>
+      </div>
+      <h1 class="hero-title">
+        Sua<br>
+        <span class="t-italic">beleza,</span>
+        <span class="t-bold">cuidada.</span>
+      </h1>
+      <div class="hero-divider">
+        <span class="hero-divider-line"></span>
+        <span class="hero-divider-sym">✦</span>
+        <span class="hero-divider-line"></span>
+      </div>
+      <p class="hero-desc">
+        No Studio Meiriene Roberta, cada atendimento é pensado para oferecer conforto, resultado e uma experiência única de bem-estar para você.
+      </p>
+      <div class="hero-btns">
+        <a href="#agendamento" class="btn-primary">Agendar Horário</a>
+        <a href="https://api.whatsapp.com/send?phone=5532999269743" target="_blank" rel="noopener" class="btn-secondary">WhatsApp →</a>
+      </div>
+      <div class="hero-pills">
+        <span class="hero-pill">🪷 Epilação Feminina</span>
+        <span class="hero-pill">🪷 Epilação Masculina</span>
+        <span class="hero-pill">✨ Clareamento a Argila</span>
+        <span class="hero-pill">💛 Atendimento Personalizado</span>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      scroll
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-band" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="marquee-item">Epilação Feminina Completa</div>
+    <div class="marquee-item">Epilação Masculina</div>
+    <div class="marquee-item">Clareamento com Argila</div>
+    <div class="marquee-item">Bem-estar &amp; Cuidado</div>
+    <div class="marquee-item">Atendimento Exclusivo</div>
+    <div class="marquee-item">Studio em Rodeiro MG</div>
+    <div class="marquee-item">Epilação Feminina Completa</div>
+    <div class="marquee-item">Epilação Masculina</div>
+    <div class="marquee-item">Clareamento com Argila</div>
+    <div class="marquee-item">Bem-estar &amp; Cuidado</div>
+    <div class="marquee-item">Atendimento Exclusivo</div>
+    <div class="marquee-item">Studio em Rodeiro MG</div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<section id="sobre">
+  <div class="container">
+    <div class="sobre-grid">
+      <div class="sobre-imgs reveal">
+        <div class="sobre-num">01</div>
+        <div class="sobre-img-main">
+          <img src="https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?w=800&q=85" alt="Studio Meiriene Roberta" loading="lazy">
+        </div>
+        <div class="sobre-img-sm">
+          <img src="https://images.unsplash.com/photo-1560750588-73207b1ef5b8?w=600&q=80" alt="Cuidado e bem-estar" loading="lazy">
+        </div>
+      </div>
+      <div class="sobre-text reveal reveal-d2">
+        <div class="label-tag" style="margin-bottom:20px">Sobre o Studio</div>
+        <h2 class="display-title">Um espaço criado<br><em>para te fazer</em><br><strong>sentir bem.</strong></h2>
+        <br>
+        <p>O Studio Meiriene Roberta nasceu da paixão pelo cuidado feminino e pelo desejo genuíno de oferecer um espaço acolhedor onde cada cliente se sinta especial, confortável e bem cuidada.</p>
+        <blockquote class="sobre-quote">"Cada cliente merece atenção única. Aqui, cuidamos de você com técnica, carinho e responsabilidade."</blockquote>
+        <p>Localizado em Rodeiro, MG, o studio oferece serviços de epilação feminina completa, epilação masculina e clareamento a base de argila — sempre com produtos de qualidade e higiene impecável.</p>
+        <div class="sobre-pills">
+          <span class="sobre-pill">Ambiente acolhedor</span>
+          <span class="sobre-pill">Produtos de qualidade</span>
+          <span class="sobre-pill">Higiene impecável</span>
+          <span class="sobre-pill">Atendimento personalizado</span>
+          <span class="sobre-pill">Conforto total</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVIÇOS -->
+<section id="servicos">
+  <div class="container">
+    <div class="serv-header reveal">
+      <div class="label-tag">O que oferecemos</div>
+      <h2 class="display-title">Nossos <em>Serviços</em></h2>
+      <p>Tratamentos pensados para realçar sua beleza com cuidado e técnica especializada.</p>
+    </div>
+    <div class="serv-grid">
+      <div class="serv-card reveal reveal-d1">
+        <div class="serv-num">01</div>
+        <span class="serv-icon">🪷</span>
+        <div class="serv-name">Epilação Feminina Completa</div>
+        <p class="serv-desc">Epilação feminina realizada com técnica precisa e produtos de alta qualidade para garantir pele lisa e confortável por mais tempo. Atende todas as áreas do corpo com delicadeza e cuidado.</p>
+        <span class="serv-tag">Feminino · Corpo completo</span>
+      </div>
+      <div class="serv-card reveal reveal-d2">
+        <div class="serv-num">02</div>
+        <span class="serv-icon">🪷</span>
+        <div class="serv-name">Epilação Masculina</div>
+        <p class="serv-desc">Epilação para o público masculino com foco em costas, ombros, peito, pernas e demais regiões do corpo — exceto áreas íntimas. Conforto e eficiência em cada atendimento.</p>
+        <span class="serv-tag">Masculino · Corpo geral</span>
+      </div>
+      <div class="serv-card reveal reveal-d3">
+        <div class="serv-num">03</div>
+        <span class="serv-icon">🪷</span>
+        <div class="serv-name">Clareamento com Argila</div>
+        <p class="serv-desc">Tratamento suave e eficaz a base de argila para clarear regiões com hiperpigmentação como virilha, axilas e joelhos. Resultado progressivo com ingredientes naturais e seguros para a pele.</p>
+        <span class="serv-tag">Clareamento · Natural</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AGENDAMENTO -->
+<section id="agendamento">
+  <div class="agen-deco agen-deco-1"></div>
+  <div class="agen-deco agen-deco-2"></div>
+  <div class="container">
+    <div class="agen-grid">
+      <div class="agen-left reveal">
+        <div class="label-tag" style="margin-bottom:20px">Agendamento</div>
+        <h2 class="display-title">Agende seu <em>horário</em> com <strong>facilidade.</strong></h2>
+        <p class="body-text">Preencha o formulário e entraremos em contato para confirmar o melhor horário para você.</p>
+        <div class="agen-perks">
+          <div class="agen-perk reveal reveal-d1">
+            <div class="agen-perk-icon">⚡</div>
+            <div>
+              <div class="agen-perk-title">Resposta rápida</div>
+              <div class="agen-perk-desc">Retornamos em até 2 horas pelo WhatsApp ou telefone.</div>
+            </div>
+          </div>
+          <div class="agen-perk reveal reveal-d2">
+            <div class="agen-perk-icon">🔒</div>
+            <div>
+              <div class="agen-perk-title">Dados protegidos</div>
+              <div class="agen-perk-desc">Suas informações são tratadas com total sigilo e privacidade.</div>
+            </div>
+          </div>
+          <div class="agen-perk reveal reveal-d3">
+            <div class="agen-perk-icon">💛</div>
+            <div>
+              <div class="agen-perk-title">Atendimento especial</div>
+              <div class="agen-perk-desc">Cada cliente recebe atenção personalizada e exclusiva.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal reveal-d2">
+        <div class="form-box">
+          <div class="form-box-title">Solicitar Agendamento</div>
+          <div id="form-fields">
+            <div class="form-err-banner" id="form-err-banner">
+              ⚠️ Não foi possível enviar. Entre em contato pelo WhatsApp: <strong>(32) 99926-9743</strong>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-nome">Nome Completo *</label>
+                <input type="text" id="f-nome" placeholder="Seu nome" autocomplete="name">
+                <span class="err-msg" id="e-nome"></span>
+              </div>
+              <div class="form-group">
+                <label for="f-email">E-mail *</label>
+                <input type="email" id="f-email" placeholder="seu@email.com" autocomplete="email">
+                <span class="err-msg" id="e-email"></span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="f-phone">Telefone *</label>
+                <input type="tel" id="f-phone" placeholder="(32) 99999-9999" maxlength="15">
+                <span class="err-msg" id="e-phone"></span>
+              </div>
+              <div class="form-group">
+                <label for="f-idade">Idade *</label>
+                <input type="number" id="f-idade" placeholder="Ex: 28" min="1" max="120">
+                <span class="err-msg" id="e-idade"></span>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group full">
+                <label for="f-msg">Mensagem *</label>
+                <textarea id="f-msg" placeholder="Qual serviço te interessa? Alguma preferência de dia ou horário?"></textarea>
+                <span class="err-msg" id="e-msg"></span>
+              </div>
+            </div>
+            <button class="btn-form" id="btn-submit" onclick="submitForm()">
+              Enviar Agendamento →
+            </button>
+            <p class="form-note">🔒 Seus dados estão seguros. Respondemos em até 2h úteis.</p>
+          </div>
+          <div class="form-success" id="form-success">
+            <div class="succ-icon">🪷</div>
+            <h4>Agendamento Recebido!</h4>
+            <p>Entraremos em contato em breve para confirmar seu horário. Você também pode nos chamar pelo WhatsApp!</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCALIZAÇÃO -->
+<section id="localizacao">
+  <div class="container">
+    <div class="loc-header reveal">
+      <div class="label-tag">Onde Estamos</div>
+      <h2 class="display-title" style="margin-top:18px">Venha nos <em>visitar</em></h2>
+    </div>
+    <div class="loc-grid">
+      <div class="loc-card reveal">
+        <div class="loc-card-title">Studio Meiriene Roberta</div>
+        <div class="loc-item">
+          <div class="loc-icon">📍</div>
+          <div>
+            <div class="loc-label">Endereço</div>
+            <div class="loc-val">R. Juiz José Teixeira Siqueira, 120<br>Apto 101 — Rodeiro, MG<br>CEP: 36510-000</div>
+          </div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon">📱</div>
+          <div>
+            <div class="loc-label">WhatsApp &amp; Telefone</div>
+            <div class="loc-val"><a href="https://api.whatsapp.com/send?phone=5532999269743" target="_blank" rel="noopener">(32) 99926-9743</a></div>
+          </div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon">📷</div>
+          <div>
+            <div class="loc-label">Instagram</div>
+            <div class="loc-val"><a href="https://www.instagram.com/studiomeirieneroberta" target="_blank" rel="noopener">@studiomeirieneroberta</a></div>
+          </div>
+        </div>
+        <div class="loc-item">
+          <div class="loc-icon">🕐</div>
+          <div>
+            <div class="loc-label">Horário</div>
+            <div class="loc-val">Consulte disponibilidade<br>pelo WhatsApp</div>
+          </div>
+        </div>
+      </div>
+      <div class="map-wrap reveal reveal-d2">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3729!2d-42.8499!3d-21.1953!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2sR.+Juiz+Jos%C3%A9+Teixeira+Siqueira%2C+120%2C+Rodeiro+-+MG!5e0!3m2!1spt-BR!2sbr!4v1700000000000!5m2!1spt-BR!2sbr"
+          allowfullscreen="" loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Localização Studio Meiriene Roberta">
+        </iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">Studio Meiriene Roberta</div>
+        <p>Seu espaço de beleza, cuidado e bem-estar em Rodeiro, Minas Gerais.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#sobre">Sobre</a></li>
+          <li><a href="#servicos">Serviços</a></li>
+          <li><a href="#agendamento">Agendamento</a></li>
+          <li><a href="#localizacao">Localização</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://api.whatsapp.com/send?phone=5532999269743" target="_blank" rel="noopener">(32) 99926-9743</a></li>
+          <li><a href="https://www.instagram.com/studiomeirieneroberta" target="_blank" rel="noopener">@studiomeirieneroberta</a></li>
+          <li><a href="#agendamento">Agendar Horário</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Studio Meiriene Roberta. Todos os direitos reservados.</span>
+      <span>Feito com 🪷 em Rodeiro, MG</span>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOAT BUTTONS -->
+<div class="float-cluster">
+  <div class="float-row">
+    <div class="float-tip">Instagram</div>
+    <a href="https://www.instagram.com/studiomeirieneroberta" target="_blank" rel="noopener" class="float-btn float-btn-ig" aria-label="Instagram">
+      <div class="pulse-ring"></div>
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+    </a>
+  </div>
+  <div class="float-row">
+    <div class="float-tip">WhatsApp</div>
+    <a href="https://api.whatsapp.com/send?phone=5532999269743" target="_blank" rel="noopener" class="float-btn float-btn-wa" aria-label="WhatsApp">
+      <div class="pulse-ring"></div>
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    </a>
+  </div>
+</div>
+
+<button id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar ao topo">
+  <svg viewBox="0 0 16 16"><polyline points="3,11 8,5 13,11"/></svg>
+</button>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+const EMAILJS_PUBLIC_KEY  = 'SUA_PUBLIC_KEY_AQUI';
+const EMAILJS_SERVICE_ID  = 'SEU_SERVICE_ID_AQUI';
+const EMAILJS_TEMPLATE_ID = 'SEU_TEMPLATE_ID_AQUI';
+try { emailjs.init({ publicKey: EMAILJS_PUBLIC_KEY }); } catch(e) {}
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Nav + progress + btt
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+  document.getElementById('btt').classList.toggle('show', window.scrollY > window.innerHeight);
+  const h = document.documentElement.scrollHeight - window.innerHeight;
+  document.getElementById('pgbar').style.width = (window.scrollY / h * 100) + '%';
+}, { passive: true });
+
+// Mobile menu
+document.getElementById('ham-btn').addEventListener('click', () => {
+  document.getElementById('mob-nav').classList.add('open');
+  document.body.style.overflow = 'hidden';
+});
+document.getElementById('mob-close').addEventListener('click', closeMob);
+function closeMob() {
+  document.getElementById('mob-nav').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// Phone mask
+const ph = document.getElementById('f-phone');
+if (ph) ph.addEventListener('input', function() {
+  const d = this.value.replace(/\D/g,'').slice(0,11);
+  if (d.length <= 10) this.value = d.replace(/^(\d{2})(\d{4})(\d{0,4})/,'($1) $2-$3');
+  else this.value = d.replace(/^(\d{2})(\d{5})(\d{0,4})/,'($1) $2-$3');
+});
+
+// Form
+async function submitForm() {
+  const nome=document.getElementById('f-nome'), email=document.getElementById('f-email'),
+        phone=document.getElementById('f-phone'), idade=document.getElementById('f-idade'),
+        msg=document.getElementById('f-msg');
+  let ok = true;
+  [nome,email,phone,idade,msg].forEach(f => f.classList.remove('err'));
+  ['e-nome','e-email','e-phone','e-idade','e-msg'].forEach(id => { document.getElementById(id).textContent=''; });
+  document.getElementById('form-err-banner').classList.remove('show');
+  if (!nome.value.trim())                                    { nome.classList.add('err');  document.getElementById('e-nome').textContent='Informe seu nome'; ok=false; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value))     { email.classList.add('err'); document.getElementById('e-email').textContent='E-mail inválido'; ok=false; }
+  if (phone.value.replace(/\D/g,'').length < 10)            { phone.classList.add('err'); document.getElementById('e-phone').textContent='Telefone inválido'; ok=false; }
+  if (!idade.value || isNaN(+idade.value) || +idade.value<1){ idade.classList.add('err'); document.getElementById('e-idade').textContent='Informe sua idade'; ok=false; }
+  if (!msg.value.trim())                                     { msg.classList.add('err');   document.getElementById('e-msg').textContent='Escreva uma mensagem'; ok=false; }
+  if (!ok) return;
+  const btn = document.getElementById('btn-submit');
+  btn.disabled = true; btn.textContent = 'Enviando…';
+  if (EMAILJS_PUBLIC_KEY === 'SUA_PUBLIC_KEY_AQUI') {
+    setTimeout(() => { document.getElementById('form-fields').style.display='none'; document.getElementById('form-success').classList.add('show'); }, 1400);
+    return;
+  }
+  try {
+    await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, {
+      from_name: nome.value.trim(), reply_to: email.value.trim(),
+      telefone: phone.value.trim(), idade: idade.value.trim(),
+      mensagem: msg.value.trim(), data_hora: new Date().toLocaleString('pt-BR'),
+    });
+    document.getElementById('form-fields').style.display='none';
+    document.getElementById('form-success').classList.add('show');
+  } catch(err) {
+    btn.disabled=false; btn.textContent='Tentar Novamente →';
+    document.getElementById('form-err-banner').classList.add('show');
+  }
+}
+</script>
+</body>
+</html>
